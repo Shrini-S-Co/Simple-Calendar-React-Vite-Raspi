@@ -26,7 +26,8 @@ ExecStart=/usr/bin/node dist/index.js
 Restart=always
 RestartSec=5
 
-AllowedCPUs=3
+# At most one core's worth of CPU time (100%), on any core.
+CPUQuota=100%
 
 # Keep incidental runtime/cache/temp writes in RAM-backed /run.
 # The app's own calendar cache is already in process memory.

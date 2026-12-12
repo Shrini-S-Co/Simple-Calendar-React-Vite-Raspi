@@ -9,8 +9,8 @@ validate_deploy_config
 echo "[provision] Updating package list..."
 ssh_cmd "$PI_HOST" "apt-get update -qq"
 
-echo "[provision] Ensuring Node.js 24 is installed..."
-ssh_cmd "$PI_HOST" 'command -v node &>/dev/null || (curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && apt-get install -y nodejs)'
+echo "[provision] Ensuring Node.js 26 is installed..."
+ssh_cmd "$PI_HOST" 'command -v node &>/dev/null || (curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && apt-get install -y nodejs)'
 
 echo "[provision] Ensuring Chromium and dependencies are installed..."
 ssh_cmd "$PI_HOST" "apt-get install -y --no-install-recommends chromium fontconfig fonts-dejavu xdotool unclutter"

@@ -25,6 +25,8 @@
   --pill-daydate-border: #303238;
   --pill-time-bg: #151c1e;
   --pill-time-border: #2a383d;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }
 
 *,
@@ -45,7 +47,7 @@ body,
 body {
   background: var(--bg);
   color: var(--text-primary);
-  font-family: "Inter Variable", "Inter", sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -74,6 +76,7 @@ body {
   background: var(--surface);
   border: 1px solid #2a2a2a;
   border-radius: 999px;
+  font-family: var(--font-mono);
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.1;
@@ -95,7 +98,6 @@ body {
   gap: 0.02em;
   font-size: var(--font-size-clock);
   font-variant-numeric: tabular-nums;
-  font-family: "SF Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
   letter-spacing: 0.02em;
   padding-left: 0.85rem;
   padding-right: 0.85rem;
@@ -195,7 +197,7 @@ body {
   background: var(--bg);
   border-radius: 4px;
   font-size: var(--font-size-time);
-  font-family: "SF Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: var(--text-primary);

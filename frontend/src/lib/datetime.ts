@@ -30,13 +30,27 @@ export function formatClockTime(now: Date): string {
   return timeFormatter.format(now);
 }
 
-/** e.g. "Thu, April 23" and "Thu, April 01" */
+function ordinalSuffix(day: number): string {
+  if (day % 100 >= 11 && day % 100 <= 13) return 'th';
+  switch (day % 10) {
+    case 1:
+      return 'st';
+    case 2:
+      return 'nd';
+    case 3:
+      return 'rd';
+    default:
+      return 'th';
+  }
+}
+
+/** e.g. "Sat, 12th December" and "Wed, 1st April" */
 export function formatDayDateLine(now: Date): string {
   const weekdayShort = weekdayShortFormatter.format(now);
   const mdParts = monthDayFormatter.formatToParts(now);
   const monthName = mdParts.find((p) => p.type === 'month')?.value ?? '';
-  const day = mdParts.find((p) => p.type === 'day')?.value ?? '';
-  return `${weekdayShort}, ${monthName} ${day}`;
+  const day = Number(mdParts.find((p) => p.type === 'day')?.value ?? '0');
+  return `${weekdayShort}, ${day}${ordinalSuffix(day)} ${monthName}`;
 }
 
 export function formatEventTime(isoStr: string): string {
